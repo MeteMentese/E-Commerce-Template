@@ -1,0 +1,166 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/onest";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * DESIGN TOKENS. Rebrand the shop by changing the values in :root and .dark.
+ * Names follow shadcn/ui, so components added with its CLI pick them up.
+ * Keep text/background pairs at a contrast of 4.5:1 or more.
+ */
+:root {
+  --background: #ffffff;
+  --foreground: #18211e;
+  --card: #ffffff;
+  --card-foreground: #18211e;
+  --popover: #ffffff;
+  --popover-foreground: #18211e;
+  /* Brand colour: buttons, links on hover, focus ring. */
+  --primary: #17493f;
+  --primary-foreground: #ffffff;
+  --secondary: #e9eeeb;
+  --secondary-foreground: #18211e;
+  --muted: #eef2f0;
+  --muted-foreground: #54615c;
+  --accent: #e3eae7;
+  --accent-foreground: #18211e;
+  --destructive: #ad2a1f;
+  --destructive-foreground: #ffffff;
+  --success: #1d6b45;
+  --warning: #7a4d00;
+  --warning-surface: #fdf0d2;
+  --border: #d5dcd8;
+  --input: #8a9791;
+  --ring: #17493f;
+  /* Backdrop behind product images and the shelf they stand on. */
+  --shelf: #e6ecea;
+  --shelf-edge: #18211e;
+  --chart: #2b7a68;
+
+  --radius: 0.25rem;
+  /*
+   * Before changing the typeface, check that it draws the lira sign (₺)
+   * correctly and has ğ, ş, ı and İ. Several popular fonts do not.
+   */
+  --font-body: "Onest Variable", system-ui, sans-serif;
+  --font-heading: "Onest Variable", system-ui, sans-serif;
+}
+
+.dark {
+  --background: #111816;
+  --foreground: #e9efec;
+  --card: #18211e;
+  --card-foreground: #e9efec;
+  --popover: #1c2623;
+  --popover-foreground: #e9efec;
+  --primary: #9bd6c4;
+  --primary-foreground: #0d1f1a;
+  --secondary: #26322e;
+  --secondary-foreground: #e9efec;
+  --muted: #1c2623;
+  --muted-foreground: #a3b1ab;
+  --accent: #26322e;
+  --accent-foreground: #e9efec;
+  --destructive: #f2a097;
+  --destructive-foreground: #2b0906;
+  --success: #86d3aa;
+  --warning: #f0c878;
+  --warning-surface: #342a12;
+  --border: #2e3a36;
+  --input: #6d7b75;
+  --ring: #9bd6c4;
+  --shelf: #22302b;
+  --shelf-edge: #c5d0cb;
+  --chart: #4fae98;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-surface: var(--warning-surface);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-shelf: var(--shelf);
+  --color-shelf-edge: var(--shelf-edge);
+  --color-chart: var(--chart);
+  --radius-sm: var(--radius);
+  --radius-md: calc(var(--radius) + 2px);
+  --radius-lg: calc(var(--radius) + 4px);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    @apply font-semibold text-balance;
+    letter-spacing: -0.015em;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility prose-legal {
+  @apply max-w-prose leading-relaxed;
+}
+
+/* Arrow of native selects. */
+@utility select-arrow {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    right 1.05rem center,
+    right 0.75rem center;
+  background-size: 0.32rem 0.32rem;
+  background-repeat: no-repeat;
+  padding-right: 2.25rem;
+}

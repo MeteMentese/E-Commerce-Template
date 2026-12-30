@@ -1,0 +1,30 @@
+# dependencies
+/node_modules
+
+# build output and generated code
+/.next/
+/out/
+/src/generated/
+next-env.d.ts
+*.tsbuildinfo
+
+# environment files: never commit real values
+.env
+.env.*
+!.env.example
+
+# local database, uploads and development emails
+/.data/
+
+# tests
+/test-results/
+/playwright-report/
+/coverage/
+
+# files delivered by the Claude app
+/Claude outputs/
+
+# misc
+.DS_Store
+.vercel
+npm-debug.log*
